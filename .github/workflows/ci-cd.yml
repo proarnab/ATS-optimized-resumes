@@ -1,0 +1,31 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Build backend
+        working-directory: ai-roadmap/Backend
+        run: |
+          npm ci
+          npm run build || echo "no build script"
+      - name: Build frontend
+        working-directory: ai-roadmap/Frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Build Docker images (optional)
+        run: |
+          docker build -t ats-backend:latest ai-roadmap/Backend
+          docker build -t ats-frontend:latest ai-roadmap/Frontend

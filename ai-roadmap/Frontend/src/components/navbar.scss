@@ -1,0 +1,203 @@
+/* ── Navbar: Luminous Labs slide-in-from-top + blur reveal ── */
+.app-navbar {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(8, 9, 14, 0.75);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.75rem 1.5rem;
+
+    /* Entry animation — starts hidden (translateY -100% + blur) */
+    opacity: 0;
+    transform: translateY(-100%);
+    filter: blur(6px);
+    transition:
+        opacity 700ms cubic-bezier(0.625, 0.05, 0, 1),
+        transform 700ms cubic-bezier(0.625, 0.05, 0, 1),
+        filter 700ms cubic-bezier(0.625, 0.05, 0, 1),
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+
+    &--visible {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0px);
+    }
+
+    &__container {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        color: inherit;
+        user-select: none;
+        cursor: pointer;
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 0.65rem;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(99, 102, 241, 0.45);
+            transition: transform 400ms cubic-bezier(0.625, 0.05, 0, 1), box-shadow 400ms;
+
+            svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        &:hover .brand-logo {
+            transform: scale(1.08) rotate(-5deg);
+            box-shadow: 0 0 28px rgba(168, 85, 247, 0.65);
+        }
+
+        .brand-title {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+
+            span {
+                background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+        }
+
+        .brand-badge {
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 0.15rem 0.45rem;
+            border-radius: 999px;
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+
+            /* Luminous Labs scale hover on badge */
+            transition: transform 400ms cubic-bezier(0.625, 0.05, 0, 1);
+        }
+
+        &:hover .brand-badge {
+            transform: scale(1.06);
+        }
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+    }
+
+    &__user-pill {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.35rem 0.75rem 0.35rem 0.45rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-subtle);
+        border-radius: 999px;
+        font-size: 0.825rem;
+        color: var(--text-secondary);
+        transition: border-color 400ms cubic-bezier(0.625, 0.05, 0, 1),
+                    background 400ms cubic-bezier(0.625, 0.05, 0, 1);
+
+        &:hover {
+            border-color: rgba(99, 102, 241, 0.35);
+            background: rgba(99, 102, 241, 0.06);
+        }
+
+        .avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+            box-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            max-width: 140px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
+    &__logout-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.45rem 0.85rem;
+        border-radius: 0.6rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        background: rgba(244, 63, 94, 0.1);
+        color: #fb7185;
+        border: 1px solid rgba(244, 63, 94, 0.2);
+        cursor: pointer;
+        /* Luminous Labs easing on button hover */
+        transition: all 400ms cubic-bezier(0.625, 0.05, 0, 1);
+        position: relative;
+        overflow: hidden;
+
+        /* Sweep shimmer on hover */
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 600ms cubic-bezier(0.625, 0.05, 0, 1);
+        }
+
+        svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        &:hover {
+            background: rgba(244, 63, 94, 0.2);
+            border-color: rgba(244, 63, 94, 0.35);
+            color: #fda4af;
+            transform: translateY(-1px);
+
+            &::after {
+                transform: translateX(100%);
+            }
+        }
+
+        &:active {
+            transform: scale(0.95);
+        }
+    }
+}
